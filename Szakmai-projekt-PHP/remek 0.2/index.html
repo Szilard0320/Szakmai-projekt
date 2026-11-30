@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zsetonház – Belépés</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-box">
+    <div id="gate-main">
+      <div class="age" aria-hidden="true">18+</div>
+      <h2 id="gate-title">Mielőtt belépsz</h2>
+      <ul class="rules">
+        <li><strong>Kitalált valuta.</strong> A Zsetonház minden zsetonja virtuális. Nincs valódi értékük, és nem váltható pénzre.</li>
+        <li><strong>Nincs igazi pénz.</strong> Befizetés és kifizetés nincs, bankkártyát sem kérünk.</li>
+        <li><strong>Csak 18 éven felülieknek.</strong> A projekt nem 18 éven aluliaknak készült. Belépéssel megerősíted, hogy elmúltál 18 éves.</li>
+      </ul>
+      <button class="go" type="button" id="gate-yes">Elmúltam 18 éves, megértettem</button>
+      <button class="link" type="button" id="gate-no">Még nem múltam el 18 éves</button>
+    </div>
+    <div id="gate-denied" class="hidden" role="alert">
+      <div class="age" aria-hidden="true">18+</div>
+      <h2>Ez az oldal még nem neked való</h2>
+      <p class="sub">A Zsetonház csak 18 éven felülieknek szól, még akkor is, ha csak játékpénzzel működik. Zárd be ezt az ablakot.</p>
+    </div>
+  </div>
+</div>
+<section class="hero">
+  <div class="logo">Zsetonház</div>
+  <h1>Ülj le az asztalhoz. A tét csak játék.</h1>
+  <p>Kártya, rulett és nyerőgépek, kizárólag virtuális zsetonokkal. Nem kell bankkártya, és semmit sem lehet kivenni vagy befizetni.</p>
+  <div class="stack" aria-hidden="true">
+    <div class="chip"><span>100</span></div><div class="chip"><span>500</span></div><div class="chip"><span>1000</span></div>
+  </div>
+  <div class="note"><span><b>Fontos:</b> a Zsetonház játékpénzes szórakozás. A zsetonoknak nincs valódi értéke.</span></div>
+</section>
+
+<main class="card">
+  <div id="auth">
+    <div class="tabs" role="tablist" aria-label="Belépés vagy regisztráció">
+      <button role="tab" id="tab-login" aria-selected="true" aria-controls="form">Belépés</button>
+      <button role="tab" id="tab-reg" aria-selected="false" aria-controls="form">Regisztráció</button>
+    </div>
+    <h2 id="title">Üdv újra!</h2>
+    <p class="sub" id="sub">Lépj be, és folytasd, ahol abbahagytad.</p>
+    <form id="form" novalidate>
+      <label for="user">Felhasználónév</label>
+      <input type="text" id="user" autocomplete="username" maxlength="20">
+      <label for="pass">Jelszó</label>
+      <div class="field">
+        <input type="password" id="pass" autocomplete="current-password">
+        <button type="button" class="eye" id="eye" aria-label="Jelszó megjelenítése">Mutat</button>
+      </div>
+      <div id="regOnly" class="hidden">
+        <label for="pass2">Jelszó újra</label>
+        <input type="password" id="pass2" autocomplete="new-password">
+        <label class="check"><input type="checkbox" id="age"> Elmúltam 18 éves, és tudom, hogy a Zsetonház csak játékpénzzel működik.</label>
+      </div>
+      <p class="error" id="err" role="alert" aria-live="polite"></p>
+      <button class="go" id="submit" type="submit">Belépés az asztalhoz</button>
+    </form>
+  </div>
+
+  <div id="welcome" class="hidden">
+    <h2 id="hi">Üdv!</h2>
+    <p class="sub">Sikeres belépés. A zsetonjaid készen várnak.</p>
+    <div class="balance">
+      <div class="chip"><span>Zs</span></div>
+      <div><span style="color:var(--muted);font-size:.9rem">Egyenleged</span><strong id="bal">10 000 zseton</strong></div>
+    </div>
+    <button class="go" type="button" id="play">Játékterem megnyitása</button>
+    <p class="error" id="msg" style="color:var(--muted)"></p>
+    <button class="link" type="button" id="logout">Kilépés</button>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
