@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zsetonház – Online játékterem</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-box">
+    <div id="gate-main">
+      <div class="age" aria-hidden="true">18+</div>
+      <h2 id="gate-title">Mielőtt belépsz</h2>
+      <ul class="rules">
+        <li><strong>Kitalált valuta.</strong> A Zsetonház minden zsetonja virtuális. Nincs valódi értékük, és nem váltható pénzre.</li>
+        <li><strong>Nincs igazi pénz.</strong> Befizetés és kifizetés nincs, bankkártyát sem kérünk.</li>
+        <li><strong>Csak 18 éven felülieknek.</strong> A projekt nem 18 éven aluliaknak készült. Belépéssel megerősíted, hogy elmúltál 18 éves.</li>
+      </ul>
+      <button class="go" type="button" id="gate-yes">Elmúltam 18 éves, megértettem</button>
+      <button class="link" type="button" id="gate-no">Még nem múltam el 18 éves</button>
+    </div>
+    <div id="gate-denied" class="hidden" role="alert">
+      <div class="age" aria-hidden="true">18+</div>
+      <h2>Ez az oldal még nem neked való</h2>
+      <p class="sub">A Zsetonház csak 18 éven felülieknek szól, még akkor is, ha csak játékpénzzel működik. Zárd be ezt az ablakot.</p>
+    </div>
+  </div>
+</div>
+
+<div class="glow g1"></div><div class="glow g2"></div>
+
+<header class="top">
+  <button class="logo" type="button" id="logo"><i>♠</i> Zsetonház</button>
+  <div class="top-r">
+    <div class="pill hidden" id="pill"><span id="who">Vendég</span><b id="top-bal">10 000</b><small>zseton</small></div>
+    <button class="btn ghost hidden" type="button" id="to-auth">Belépés / Regisztráció</button>
+    <button class="btn ghost hidden" type="button" id="logout">Kilépés</button>
+  </div>
+</header>
+
+<main id="home" class="home">
+  <section class="hero">
+    <p class="badge">Ingyenes játékpénz · 18+</p>
+    <h1>Pörgess, osztass, nyerj. Kockázat nélkül.</h1>
+    <p class="lead">Blackjack, rulett és nyerőgép virtuális zsetonokkal. Nem kell bankkártya, és semmit sem lehet kivenni vagy befizetni.</p>
+    <div class="cta-row">
+      <button class="go big" type="button" id="guest-go">Játékterem megnyitása</button>
+      <span class="cta-note">Regisztráció nélkül is bemehetsz.</span>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="chip"><span>100</span></div><div class="chip"><span>500</span></div><div class="chip"><span>1000</span></div>
+    </div>
+    <p class="note"><b>Fontos:</b> a Zsetonház játékpénzes szórakozás. A zsetonoknak nincs valódi értéke.</p>
+  </section>
+
+  <section class="card" id="auth">
+    <div class="tabs" role="tablist" aria-label="Belépés vagy regisztráció">
+      <button role="tab" id="tab-login" aria-selected="true" aria-controls="form">Belépés</button>
+      <button role="tab" id="tab-reg" aria-selected="false" aria-controls="form">Regisztráció</button>
+    </div>
+    <h2 id="title">Üdv újra!</h2>
+    <p class="sub" id="sub">Lépj be, és folytasd, ahol abbahagytad.</p>
+    <form id="form" novalidate>
+      <label for="user">Felhasználónév</label>
+      <input type="text" id="user" autocomplete="username" maxlength="20">
+      <label for="pass">Jelszó</label>
+      <div class="field">
+        <input type="password" id="pass" autocomplete="current-password">
+        <button type="button" class="eye" id="eye" aria-label="Jelszó megjelenítése">Mutat</button>
+      </div>
+      <div id="regOnly" class="hidden">
+        <label for="pass2">Jelszó újra</label>
+        <input type="password" id="pass2" autocomplete="new-password">
+        <label class="check"><input type="checkbox" id="age"> Elmúltam 18 éves, és tudom, hogy a Zsetonház csak játékpénzzel működik.</label>
+      </div>
+      <p class="error" id="err" role="alert" aria-live="polite"></p>
+      <button class="go" id="submit" type="submit">Belépés az asztalhoz</button>
+    </form>
+    <div class="or"><span>vagy</span></div>
+    <button class="btn outline full" type="button" id="guest-go2">Folytatás vendégként</button>
+  </section>
+</main>
+
+<section id="lobby" class="lobby hidden" aria-labelledby="lobby-title">
+  <div class="lobby-head">
+    <div>
+      <h2 id="lobby-title">Válaszd ki a játékodat</h2>
+      <p class="sub" id="lobby-sub">Vendégként játszol: az egyenleged nem mentődik. Regisztrálj, hogy megmaradjon.</p>
+    </div>
+  </div>
+  <div class="game-grid" role="group" aria-label="Elérhető játékok">
+    <button class="game-card gc1" type="button" data-game="Blackjack" aria-pressed="false">
+      <span class="game-icon">🃏</span>
+      <span class="game-name">Blackjack</span>
+      <span class="game-desc">Próbálj 21-hez minél közelebb kerülni!</span>
+      <span class="game-tag">Kártyajáték</span>
+    </button>
+    <button class="game-card gc2" type="button" data-game="Rulett" aria-pressed="false">
+      <span class="game-icon">🎡</span>
+      <span class="game-name">Rulett</span>
+      <span class="game-desc">Válassz színt vagy számot, és figyeld a kereket!</span>
+      <span class="game-tag">Asztali játék</span>
+    </button>
+    <button class="game-card gc3" type="button" data-game="Nyerőgép" aria-pressed="false">
+      <span class="game-icon">🎰</span>
+      <span class="game-name">Nyerőgép</span>
+      <span class="game-desc">Pörgesd meg a tárcsákat!</span>
+      <span class="game-tag">Automata</span>
+    </button>
+  </div>
+  <div class="selection-bar">
+    <p id="selection-message" aria-live="polite">Válassz egy játékot a folytatáshoz.</p>
+    <button class="go selection-go" type="button" id="select-game" disabled>Játék kiválasztása</button>
+  </div>
+  <p class="lobby-disclaimer">A játékmenetek még készülnek. A zsetonok virtuális játékpénzek, nincs pénzbeli értékük.</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
